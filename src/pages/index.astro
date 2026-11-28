@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+
+const linkedin = 'https://www.linkedin.com/in/thijs-kraaijenbos-creative-developer/';
+---
+
+<Base
+  title="Thijs Kraaijenbos · Web developer and UX designer"
+  description="Thijs Kraaijenbos is a web developer and UX designer from the Netherlands. New portfolio coming soon."
+>
+  <main>
+    <p class="tag"><span class="dot" aria-hidden="true"></span>Under construction</p>
+    <h1>Thijs Kraaijenbos</h1>
+    <p class="lead">Web developer and UX designer. New portfolio coming soon.</p>
+    <a class="link" href={linkedin} target="_blank" rel="noopener">
+      Find me on LinkedIn <span aria-hidden="true">↗</span>
+    </a>
+  </main>
+  <footer>thijskraaijenbos.dev</footer>
+</Base>
+
+<style is:global>
+  :root {
+    --bg: #111110;
+    --fg: #f2efe8;
+    --muted: #9a968d;
+    --line: #2a2926;
+    --accent: #c8f169;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    align-self: center;
+    max-width: 40rem;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.35rem 0.8rem;
+  }
+  .dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  h1 {
+    margin-top: 1.75rem;
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 650;
+  }
+  .lead {
+    margin-top: 1.25rem;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 30ch;
+  }
+  .link {
+    display: inline-flex;
+    gap: 0.4rem;
+    margin-top: 2.25rem;
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 0.2rem;
+    transition: color 0.15s ease;
+  }
+  .link:hover, .link:focus-visible { color: var(--accent); }
+  .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  footer {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+</style>
