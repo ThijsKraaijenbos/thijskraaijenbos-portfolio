@@ -8,7 +8,8 @@ const linkedin = 'https://www.linkedin.com/in/thijs-kraaijenbos-creative-develop
   title="Thijs Kraaijenbos · Web developer and UX designer"
   description="Thijs Kraaijenbos is a web developer and UX designer from the Netherlands. New portfolio coming soon."
 >
-  <main>
+  <div class="page">
+    <main>
     <p class="tag"><span class="dot" aria-hidden="true"></span>Under construction</p>
     <h1>Thijs Kraaijenbos</h1>
     <p class="lead">Web developer and UX designer. New portfolio coming soon.</p>
@@ -17,6 +18,7 @@ const linkedin = 'https://www.linkedin.com/in/thijs-kraaijenbos-creative-develop
     </a>
   </main>
   <footer>thijskraaijenbos.dev</footer>
+  </div>
 </Base>
 
 <style is:global>
@@ -29,15 +31,18 @@ const linkedin = 'https://www.linkedin.com/in/thijs-kraaijenbos-creative-develop
     color-scheme: dark;
   }
   * { box-sizing: border-box; margin: 0; }
-  html, body { height: 100%; }
   body {
     background: var(--bg);
     color: var(--fg);
     font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    min-height: 100vh;
+    min-height: 100svh;
     display: grid;
     grid-template-rows: 1fr auto;
     padding: clamp(1.5rem, 5vw, 4rem);
-    -webkit-font-smoothing: antialiased;
   }
   main {
     align-self: center;
